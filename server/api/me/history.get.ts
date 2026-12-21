@@ -6,10 +6,6 @@ const querySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
 })
 
-// The route cache is keyed on the full URL (query string included), so every
-// page or arbitrary ?x= variant would otherwise trigger its own Spotify call.
-// The scheduled task keeps history up to date; this only adds freshness, at
-// most once per interval across all requests.
 const REFRESH_INTERVAL_MS = 60_000
 let lastRefreshAt = 0
 

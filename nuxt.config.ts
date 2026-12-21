@@ -29,9 +29,6 @@ export default defineNuxtConfig({
     experimental: {
       tasks: true,
     },
-    // Spotify's recently-played endpoint only exposes the last 50 plays, so
-    // refreshing only when /api/me/history is hit loses tracks whenever nobody
-    // visits for a while. Requires a long-running server (node-server preset).
     scheduledTasks: {
       '*/15 * * * *': ['history:refresh'],
     },
