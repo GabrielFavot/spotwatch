@@ -6,10 +6,16 @@ const querySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(50),
 })
 
+const REFRESH_INTERVAL_MS = 60_000
+let lastRefreshAt = 0
+
 export default defineEventHandler(async (event) => {
   const query = await getValidatedQuery(event, querySchema.parse)
 
-  await runTask('history:refresh')
+  if (Date.now() - lastRefreshAt >= REFRESH_INTERVAL_MS) {
+    lastRefreshAt = Date.now()
+    await runTask('history:refresh')
+  }
 
   const [items, total] = await Promise.all([
     getTracks(query.offset, query.limit),

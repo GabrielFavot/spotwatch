@@ -29,6 +29,9 @@ export default defineNuxtConfig({
     experimental: {
       tasks: true,
     },
+    scheduledTasks: {
+      '*/15 * * * *': ['history:refresh'],
+    },
     devStorage: {
       cache: {
         driver: 'memory',
