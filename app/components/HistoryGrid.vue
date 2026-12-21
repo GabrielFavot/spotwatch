@@ -13,8 +13,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { SlimTrack } from '~/server/types/history'
-
 const { historyItems } = defineProps<{
   historyItems: SlimTrack[]
 }>()

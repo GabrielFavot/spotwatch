@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { getTracks, getTotal } from '~/server/utils/redis'
 
 const querySchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),

@@ -11,8 +11,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { SlimTrack } from '~/server/types/history'
-
 const LIMIT = 50
 const { data: firstPage, error } = await useAsyncData('history-initial', () =>
   $fetch('/api/me/history', { query: { offset: 0, limit: LIMIT } }),

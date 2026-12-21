@@ -44,8 +44,6 @@
 </template>
 
 <script lang="ts" setup>
-import type { SlimTrack } from '~/server/types/history'
-
 const props = defineProps<{
   track: SlimTrack
 }>()

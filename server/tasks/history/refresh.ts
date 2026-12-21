@@ -1,6 +1,4 @@
 import type { RecentlyPlayedTracksPage } from '@spotify/web-api-ts-sdk'
-import type { SlimTrack } from '~/server/types/history'
-import { addTracks, getLatestPlayedAt } from '~/server/utils/redis'
 
 export default defineTask({
   meta: {
