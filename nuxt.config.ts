@@ -5,8 +5,6 @@ export default defineNuxtConfig({
     strict: true,
   },
   runtimeConfig: {
-    historyDriver: 'redis',
-    redisUrl: 'redis://localhost:6379',
     public: {
       hostname: 'http://localhost:3000',
     },
