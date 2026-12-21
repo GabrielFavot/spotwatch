@@ -1,5 +1,4 @@
 import Redis from 'ioredis'
-import type { SlimTrack } from '~/server/types/history'
 
 export const HISTORY_KEY = 'history:tracks'
 

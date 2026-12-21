@@ -47,10 +47,11 @@ export default defineNuxtConfig({
     },
   },
 
-  modules: ['nuxt-icon', '@nuxtjs/tailwindcss', '@nuxt/eslint', '@vueuse/nuxt'],
+  modules: ['@nuxt/icon', '@nuxtjs/tailwindcss', '@nuxt/eslint', '@vueuse/nuxt'],
   eslint: {
     config: {
       stylistic: true,
     },
   },
+  compatibilityDate: '2026-12-21',
 });
