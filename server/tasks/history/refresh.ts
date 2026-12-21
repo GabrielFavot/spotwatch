@@ -3,7 +3,7 @@ import type { RecentlyPlayedTracksPage } from '@spotify/web-api-ts-sdk'
 export default defineTask({
   meta: {
     name: 'history:refresh',
-    description: 'Loads history of played songs into Redis',
+    description: 'Loads history of played songs into the history storage',
   },
   async run() {
     const spotify = await useSpotify()

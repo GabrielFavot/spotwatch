@@ -5,6 +5,7 @@ export default defineNuxtConfig({
     strict: true,
   },
   runtimeConfig: {
+    historyDriver: 'redis',
     redisUrl: 'redis://localhost:6379',
     public: {
       hostname: 'http://localhost:3000',
@@ -28,6 +29,13 @@ export default defineNuxtConfig({
     preset: 'node-server',
     experimental: {
       tasks: true,
+      database: true,
+    },
+    database: {
+      default: {
+        connector: 'sqlite',
+        options: { path: './data/spotwatch.db' },
+      },
     },
     scheduledTasks: {
       '*/15 * * * *': ['history:refresh'],

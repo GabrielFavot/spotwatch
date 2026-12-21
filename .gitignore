@@ -31,3 +31,6 @@ data/*
 
 # Local Netlify folder
 .netlify
+
+# One-shot local scripts (not meant to be committed)
+/scripts/
