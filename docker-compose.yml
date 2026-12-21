@@ -7,14 +7,11 @@ services:
       NUXT_SPOTIFY_REFRESH_TOKEN: ${NUXT_SPOTIFY_REFRESH_TOKEN}
       NUXT_PUBLIC_HOSTNAME: ${NUXT_PUBLIC_HOSTNAME}
     volumes:
-      - app_data:/app/data
+      - ./data:/app/data
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://localhost:3000/"]
+      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 10s
     restart: unless-stopped
-
-volumes:
-  app_data:
