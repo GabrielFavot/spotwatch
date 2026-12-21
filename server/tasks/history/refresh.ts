@@ -18,6 +18,7 @@ export default defineTask({
     const response = await spotify.player.getRecentlyPlayedTracks(50, queryRange)
     const slimTracks = response.items.map(toSlimTrack)
     const added = await addTracks(slimTracks)
+    console.info(`[history:refresh] fetched ${response.items.length}, added ${added}`)
 
     return { result: { fetched: response.items.length, added } }
   },
