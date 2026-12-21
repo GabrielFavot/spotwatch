@@ -35,8 +35,13 @@ export async function addTracks(tracks: SlimTrack[]): Promise<number> {
   const db = await database()
   let added = 0
   for (const t of tracks) {
-    const { changes = 0 } = await db.sql`INSERT INTO plays (played_at, track_id, name, artist, album, image_url, spotify_url, preview_url)
-      VALUES (${Date.parse(t.played_at)}, ${t.id}, ${t.name}, ${t.artist}, ${t.album}, ${t.image_url}, ${t.spotify_url}, ${t.preview_url})
+    const { changes = 0 } = await db.sql`INSERT INTO plays (
+        played_at, track_id, name, artist, album, album_id, label, image_url, spotify_url, preview_url
+      )
+      VALUES (
+        ${Date.parse(t.played_at)}, ${t.id}, ${t.name}, ${t.artist}, ${t.album},
+        ${t.album_id}, ${t.label}, ${t.image_url}, ${t.spotify_url}, ${t.preview_url}
+      )
       ON CONFLICT DO NOTHING`
     added += changes
   }
@@ -45,13 +50,18 @@ export async function addTracks(tracks: SlimTrack[]): Promise<number> {
 
 export async function getTracks(offset: number, limit: number): Promise<SlimTrack[]> {
   const db = await database()
-  const { rows = [] } = await db.sql`SELECT played_at, track_id, name, artist, album, image_url, spotify_url, preview_url
-    FROM plays ORDER BY played_at DESC LIMIT ${limit} OFFSET ${offset}`
+  const { rows = [] } = await db.sql`SELECT
+      played_at, track_id, name, artist, album, album_id, label, image_url, spotify_url, preview_url
+    FROM plays
+    ORDER BY played_at DESC
+    LIMIT ${limit} OFFSET ${offset}`
   return rows.map(r => ({
     id: String(r.track_id),
     name: String(r.name),
     artist: String(r.artist),
     album: String(r.album),
+    album_id: r.album_id == null ? null : String(r.album_id),
+    label: r.label == null ? null : String(r.label),
     image_url: String(r.image_url),
     spotify_url: String(r.spotify_url),
     preview_url: r.preview_url == null ? null : String(r.preview_url),
