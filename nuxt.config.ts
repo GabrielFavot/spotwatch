@@ -36,7 +36,7 @@ export default defineNuxtConfig({
       },
     },
     scheduledTasks: {
-      '*/15 * * * *': ['history:refresh'],
+      '*/30 * * * *': ['history:refresh'],
     },
     devStorage: {
       cache: {

@@ -9,6 +9,7 @@ const { addTracks, getLatestPlayedAt, getTotal, getTracks } = await import('../s
 
 const track = (i, playedAt) => ({
   id: `id-${i}`, name: `Song ${i}`, artist: `Artist ${i}`, album: `Album ${i}`,
+  album_id: `album-${i}`, label: `Label ${i}`,
   image_url: `https://example.test/cover-${i}.jpg`, spotify_url: `https://example.test/track-${i}`,
   preview_url: null, played_at: playedAt,
 });
